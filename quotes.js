@@ -102,6 +102,6 @@ window.QUOTES = [
     {
         text: "The pain of your absence is sharp and haunting, and I would give anything not to know it; anything but never knowing you at all [...]",
         cite: "Plume, <em>Outer Wilds</em>",
-        remark: ""
+        remark: "To lose someone is the most common thing in the world, and it always hurts like no one else ever has."
     }
 ];
