@@ -98,5 +98,10 @@ window.QUOTES = [
         text: "Dude, suckin’ at somethin’ is the first step towards bein’ sorta good at somethin’.",
         cite: "Jake the Dog, <em>Adventure Time</em>",
         remark: "Always, always try new things. There is no way around sucking at it, and the sooner one realizes that, the sooner one becomes free in their pursuits."
+    },
+    {
+        text: "The pain of your absence is sharp and haunting, and I would give anything not to know it; anything but never knowing you at all [...]",
+        cite: "Plume, <em>Outer Wilds</em>",
+        remark: ""
     }
 ];
