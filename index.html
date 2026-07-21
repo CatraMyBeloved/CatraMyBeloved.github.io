@@ -360,10 +360,6 @@
         .lab-list li{
             padding:18px 0;
             border-top:1px solid var(--line);
-            transition:padding-left .2s ease;
-        }
-        .lab-list li:hover{
-            padding-left:8px;
         }
         .lab-list li:first-child{
             border-top:none;
@@ -674,7 +670,7 @@
                     <div class="expandable-content">
                         <p>Rather than repeating the usual "first remote sensing projects," I looked for something dramatic and meaningful. I landed on the 2021 La Palma volcanic eruption.</p>
                         <p>Starting with raw Sentinel imagery, I dove into rasterio and other geospatial tools, experimenting with indices like NDVI, and gradually shaping the project into a structured analysis. Building a reprojection workflow and finally seeing vegetation indices plotted in 3D alongside elevation was a breakthrough moment.</p>
-                        <p>Beyond clustering vegetation "fingerprints," the toolset also lays the groundwork for mapping lava flows and comparing recovery across impact zones. It's not a formal paper, but a foundation others can build on—and it took me from zero geospatial experience to a working ecological workflow.</p>
+                        <p>Beyond clustering vegetation "fingerprints," the toolset also lays the groundwork for mapping lava flows and comparing recovery across impact zones. It's not a formal paper, but a foundation others can build on, and it took me from zero geospatial experience to a working ecological workflow.</p>
                     </div>
                 </div>
             </li>
@@ -688,7 +684,7 @@
                 <p>
                     When Blizzard sunset the official Overwatch League stats portal, I decided to build a community-friendly replacement.
                     Scraping, cleaning, and modeling transformed fan-maintained sheets into live dashboards with map and hero breakdowns.
-                    The project became surprisingly impactful—streamers, coaches, and YouTubers used it; I even developed a small reputation
+                    The project became surprisingly impactful. Streamers, coaches, and YouTubers used it; I even developed a small reputation
                     in the esports community. While it never had the full polish of a professional product, my domain knowledge enabled insights
                     that didn't exist elsewhere.
                 </p>
@@ -713,7 +709,7 @@
     <section id="lab">
         <h2>Lab Notes</h2>
         <p class="section-intro">
-            Supporting experiments that kept my skills sharp across streaming communities, ranked ladders, and API integrations.
+            Supporting experiments that kept my skills sharp across numerical physics, language-model fine-tuning, streaming communities, ranked ladders, and API integrations.
         </p>
         <ul class="lab-list">
             <li>
@@ -724,16 +720,31 @@
                 <p><a href="https://github.com/CatraMyBeloved/moon_simulation" target="_blank" rel="noopener">View repository</a></p>
             </li>
             <li>
+                <h3>Learning Fortran</h3>
+                <p>A personal project for learning Fortran through physics and fluid dynamics simulations. It includes 2D and 3D Navier-Stokes lid-driven cavity solvers, an N-body planetary simulation, and a Wisdom-Holman symplectic integrator seeded with real J2000 orbital data. The 3D solver is parallelized with OpenMP and uses a geometric multigrid pressure solver on a 65x65x65 grid, with a variant that adds solid obstacles.</p>
+                <p>A Python toolchain converts the solvers' VTK output into animated streamline and orbit visualizations. The focus was the methods more than the results: writing compiled numerical code and implementing algorithms like multigrid and symplectic integration by hand.</p>
+                <p class="stack">Stack · Fortran 90 · gfortran · OpenMP · Python · matplotlib · numpy · SciPy</p>
+                <p><a href="https://github.com/CatraMyBeloved/learningFortran" target="_blank" rel="noopener">View repository</a></p>
+            </li>
+            <li>
                 <h3>Twitch Prediction Bot</h3>
                 <p>Real-time ML model deployment with ensemble methods (Random Forest, Neural Networks) achieving 89% accuracy on match predictions. Features live chat integration and fuzzy string matching.</p>
                 <p class="stack">Stack · Python · scikit-learn · TwitchIO · SQLite</p>
                 <p><a href="https://github.com/CatraMyBeloved/owcs_pred_bot" target="_blank" rel="noopener">View repository</a></p>
             </li>
             <li>
-                <h3>Team Balancing System</h3>
-                <p>Priority-weighted player selection algorithm with Streamlit interface and persistent statistics tracking. Features role-flexible queueing and automated game logging.</p>
-                <p class="stack">Stack · Python · Streamlit · pandas · SQLite</p>
-                <p><a href="https://github.com/CatraMyBeloved/pug_picker" target="_blank" rel="noopener">View repository</a></p>
+                <h3>unterGPT Chat Model</h3>
+                <p>An experiment in fine-tuning a small language model to imitate the chat of a specific Twitch channel. A data pipeline scrapes chat over IRC and turns it into training data. It splits sessions on time gaps, builds sliding-window context/response pairs, strips the invisible characters used to dodge duplicate-message filters, mines tagged-reply Q&amp;A pairs, and holds out a time-based validation split to avoid leakage. Llama-3.2-3B is then fine-tuned with QLoRA using Unsloth, with an Ollama Modelfile prepared for local serving.</p>
+                <p>The project is lighthearted, but it was mostly practice with the modern LLM fine-tuning stack: LoRA, 4-bit quantization, completion-only loss masking, and dataset engineering.</p>
+                <p class="stack">Stack · Python · PyTorch · Unsloth · QLoRA · Llama 3.2 · Ollama</p>
+                <p><a href="https://github.com/CatraMyBeloved/unterGPT" target="_blank" rel="noopener">View repository</a></p>
+            </li>
+            <li>
+                <h3>Overwatch 2 PUG Bot</h3>
+                <p>A Discord bot (TypeScript, Discord.js v14) for organizing 5v5 pick-up games. It tracks player skill with a TrueSkill rating system, then builds fair matches with a combinatorial optimizer that searches up to ~1,350 role-valid lineups within an adaptive skill band, scoring each with a weighted cost function that balances team fairness against how long players have waited to play. Features interactive setup and registration wizards, scheduled events with reminders, automatic voice-channel assignment, and a leaderboard.</p>
+                <p>Includes a Jest test suite (100% coverage on the core matchmaking algorithms) and GitHub Actions CI. A TypeScript rewrite of my earlier Streamlit team balancer.</p>
+                <p class="stack">Stack · TypeScript · Discord.js v14 · better-sqlite3 · ts-trueskill · node-cron · Jest</p>
+                <p><a href="https://github.com/CatraMyBeloved/pug_bot_discord" target="_blank" rel="noopener">View repository</a></p>
             </li>
             <li>
                 <h3>Monte Carlo Ranking Analysis</h3>
@@ -765,6 +776,8 @@
                     <span class="primary">R</span>
                     <span class="primary">SQL</span>
                     <span>Julia</span>
+                    <span>TypeScript</span>
+                    <span>Fortran</span>
                     <span>PostgreSQL</span>
                     <span>SQLite</span>
                 </dd>
@@ -774,6 +787,8 @@
                 <dd>
                     <span class="primary">PyTorch</span>
                     <span>LSTMs</span>
+                    <span>LLM fine-tuning</span>
+                    <span>LoRA / QLoRA</span>
                     <span>Random Forest</span>
                     <span>Boosted Trees</span>
                     <span>Clustering</span>
