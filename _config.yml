@@ -1,0 +1,23 @@
+# GitHub Pages builds this site with Jekyll by default. Without this file every
+# path in the repository is served, so the figure-rendering scripts were
+# reachable at e.g. /scripts/render_volcano_figure.py. They are build tooling,
+# not part of the site.
+#
+# This controls only what the site serves. The repository is public, so these
+# files stay readable on github.com. Exclusion keeps the served site to what is
+# actually the site; it is not a privacy measure.
+#
+# Dotfiles and anything in .gitignore are already absent from the published
+# branch, so they need no entry here.
+
+exclude:
+  # Figure-rendering tooling. Reads from sibling analysis repositories, run by
+  # hand, and nothing in the site loads it.
+  - scripts/
+
+  # Superseded by the inline <style> block in index.html, which is what the page
+  # actually uses. Kept in the repository for reference, not served.
+  - styles.css
+
+# No file here carries front matter or uses Liquid templating, so Jekyll copies
+# pages through unchanged.

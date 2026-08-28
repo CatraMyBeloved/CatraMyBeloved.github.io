@@ -216,6 +216,34 @@
             font-weight:600;
             color:var(--ink);
         }
+        .figure{
+            margin:24px 0;
+            background:#fff;
+            border:1px solid var(--line);
+            border-radius:var(--radius);
+            overflow:hidden;
+        }
+        .figure img{
+            display:block;
+            width:100%;
+            height:auto;
+        }
+        .figure figcaption{
+            padding:14px 18px;
+            border-top:1px solid var(--line);
+            font-size:13px;
+            line-height:1.55;
+            color:var(--muted);
+        }
+        .figure figcaption b{
+            color:var(--ink);
+            font-weight:600;
+        }
+        /* For the compact Lab Notes entries, where a full-width plate would
+           outweigh the surrounding text items. */
+        .figure-inset{
+            max-width:540px;
+        }
         .timeline{
             list-style:none;
             margin:0;
@@ -633,6 +661,19 @@
                 internship with their data science support group. Due to scheduling, I was unfortunately unable to attend, but that conversation
                 confirmed this path is possible and worth preparing for. This project is how I prepare for opportunities in this space.
             </p>
+            <figure class="figure">
+                <picture>
+                    <source srcset="assets/portfolio/arctic-simple-lstm.webp" type="image/webp">
+                    <img src="assets/portfolio/arctic-simple-lstm.png" width="1200" height="400" loading="lazy" decoding="async"
+                         alt="Bar chart comparing one-day forecast error on the 2020–2023 test period: the persistence baseline scores 0.087 million km² RMSE, the simple LSTM 0.073, which is 16.5% lower.">
+                </picture>
+                <figcaption>
+                    <b>First result.</b> A 2-layer LSTM, 64 hidden units, trained on sea-ice extent alone: 30 days of history in,
+                    the next day out. Trained on 1989–2014, tuned on 2015–2019, scored once on 2020–2023.
+                    This is a deliberately simple learning baseline, not a claim of operational forecasting performance;
+                    beating persistence at one-day range is the floor a useful model has to clear, not the goal.
+                </figcaption>
+            </figure>
             <ul class="meta">
                 <li><span>Stack</span> Python · xarray · PostgreSQL/PostGIS · PyTorch</li>
                 <li><a href="https://github.com/CatraMyBeloved/arctic-ice-extent" target="_blank" rel="noopener">Project repository</a></li>
@@ -661,6 +702,20 @@
                     integration tricky. Building a reprojection workflow and finally seeing vegetation indices plotted in 3D alongside
                     elevation was amazing and made the work more than worth it.
                 </p>
+                <figure class="figure">
+                    <picture>
+                        <source srcset="assets/portfolio/lapalma-vegetation-loss.webp" type="image/webp">
+                        <img src="assets/portfolio/lapalma-vegetation-loss.png" width="1200" height="640" loading="lazy" decoding="async"
+                             alt="Two Sentinel-2 NDVI maps of western La Palma side by side. The 2018 to 2019 panel is largely green; the 2022 panel shows a broad bare mass running west to the coast where the lava flowed, with median NDVI inside it falling from 0.40 to 0.04.">
+                    </picture>
+                    <figcaption>
+                        <b>Mapping the flow.</b> Twenty Sentinel-2 scenes, narrowed to the one orbit that actually images La Palma,
+                        cloud-masked per pixel using each product's scene classification layer, then reduced to a per-pixel median
+                        for each period so no single cloudy day drives a result. The flow extent is derived from the imagery rather
+                        than taken from an official outline, and four independent ways of defining it land between 9.5 and 12.3 km².
+                        Spectral greenness is not the same thing as ecological recovery.
+                    </figcaption>
+                </figure>
                 <p class="stack"><span>Stack</span> Python · pandas · numpy · scikit-learn · rasterio · geopandas</p>
                 <div class="actions">
                     <a href="https://github.com/CatraMyBeloved/volcano-recover-analysis" target="_blank" rel="noopener" class="btn btn-secondary">View repository</a>
@@ -723,6 +778,19 @@
                 <h3>Learning Fortran</h3>
                 <p>A personal project for learning Fortran through physics and fluid dynamics simulations. It includes 2D and 3D Navier-Stokes lid-driven cavity solvers, an N-body planetary simulation, and a Wisdom-Holman symplectic integrator seeded with real J2000 orbital data. The 3D solver is parallelized with OpenMP and uses a geometric multigrid pressure solver on a 65x65x65 grid, with a variant that adds solid obstacles.</p>
                 <p>A Python toolchain converts the solvers' VTK output into animated streamline and orbit visualizations. The focus was the methods more than the results: writing compiled numerical code and implementing algorithms like multigrid and symplectic integration by hand.</p>
+                <figure class="figure figure-inset">
+                    <picture>
+                        <source srcset="assets/portfolio/cube-streamlines-still.png" media="(prefers-reduced-motion: reduce)" type="image/png">
+                        <img src="assets/portfolio/cube-streamlines-perpendicular.gif" width="640" height="488" loading="lazy" decoding="async"
+                             alt="Animated streamlines on a slice through the cavity, showing flow that climbs both side walls and wraps around the cube as it develops over ten seconds of simulated time.">
+                    </picture>
+                    <figcaption>
+                        <b>3D solver, obstacle variant.</b> A vertical slice through the cube, cut normal to the lid's 45° motion.
+                        The lid moves into the plane here, so what is visible is the secondary flow it drags around the obstacle.
+                        The diagonal cut is also why the cube's section is wider than it is tall.
+                        Colour and line weight track in-plane speed on one fixed scale across all frames.
+                    </figcaption>
+                </figure>
                 <p class="stack">Stack · Fortran 90 · gfortran · OpenMP · Python · matplotlib · numpy · SciPy</p>
                 <p><a href="https://github.com/CatraMyBeloved/learningFortran" target="_blank" rel="noopener">View repository</a></p>
             </li>

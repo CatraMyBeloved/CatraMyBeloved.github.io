@@ -1,4 +1,6 @@
 .idea/
 .claude/
+scripts/.cache/
+scripts/__pycache__/
 package-lock.json
 story/content.md
