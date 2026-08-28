@@ -663,15 +663,19 @@
             </p>
             <figure class="figure">
                 <picture>
-                    <source srcset="assets/portfolio/arctic-simple-lstm.webp" type="image/webp">
-                    <img src="assets/portfolio/arctic-simple-lstm.png" width="1200" height="400" loading="lazy" decoding="async"
-                         alt="Bar chart comparing one-day forecast error on the 2020–2023 test period: the persistence baseline scores 0.087 million km² RMSE, the simple LSTM 0.073, which is 16.5% lower.">
+                    <source srcset="assets/portfolio/arctic-forecast-skill.webp" type="image/webp">
+                    <img src="assets/portfolio/arctic-forecast-skill.png" width="1240" height="580" loading="lazy" decoding="async"
+                         alt="Three panels. Left: per-fold RMSE across five expanding-window test years, 2019 to 2023, where the LSTM is lower than persistence in all five. Middle: observed coverage of the nominal 90% prediction interval, 17% for the ten-seed ensemble against 94% for MC dropout. Right: the width of that interval against the width each model's own accuracy would justify, showing the ensemble 8.6 times too narrow and MC dropout 2.6 times too wide.">
                 </picture>
                 <figcaption>
-                    <b>First result.</b> A 2-layer LSTM, 64 hidden units, trained on sea-ice extent alone: 30 days of history in,
-                    the next day out. Trained on 1989–2014, tuned on 2015–2019, scored once on 2020–2023.
-                    This is a deliberately simple learning baseline, not a claim of operational forecasting performance;
-                    beating persistence at one-day range is the floor a useful model has to clear, not the goal.
+                    <b>Validating it properly.</b> A 2-layer LSTM, 64 hidden units, trained on sea-ice extent alone: 30 days of
+                    history in, the next day out. The backtest refits from 1989 up to each held-out year, so no fold sees its own
+                    future, and beating persistence at one-day range is the floor rather than the goal. The two right-hand panels
+                    are the part I find more interesting. A ten-seed ensemble gives the best point forecast at 0.060 million km²
+                    RMSE, but its members barely disagree, so its 90% interval holds 17% of observations. MC dropout does reach
+                    90%, and only by being 2.6 times wider than its own accuracy warrants: an interval spanning 0.82 million km²
+                    around errors of 0.095. Coverage bought that way buys nothing. Calibrated uncertainty turned out to be far
+                    harder than accuracy.
                 </figcaption>
             </figure>
             <ul class="meta">
